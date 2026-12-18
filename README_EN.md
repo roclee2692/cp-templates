@@ -1,120 +1,41 @@
-# 🚀 Competitive Programming Templates Library
+# Competitive Programming Templates: English Study Guide
 
-> **From "Learning Repository" to "Practical Repository"** - Condensed essence of 6-week competitive programming sprint. Not just knowledge records, but true ability accumulation.
+[Home](README.md) · [中文](README_CN.md) · [English](README_EN.md) · [Deutsch](README_DE.md) · [FAQ in Chinese](FAQ.md)
 
-[中文版本 (Chinese Version)](README_CN.md)
+This six-week guide pairs C++ source, comments, and exercises to help you understand and adapt algorithms. The 40 C++ files include variants and demos. Stars indicate this guide's suggested study priorities, not measured contest frequency. Problem IDs are not accepted-submission records.
 
----
+## Quick start
 
-## ✨ Why Choose This Template Library?
+[Disjoint-set union](01_graph_basic/dsu.cpp): operation 1 unites sets; operation 2 queries membership. Use GNU g++ with libstdc++ because the file includes `bits/stdc++.h`.
 
-### 🎯 **Competition-Focused, Covering Core Topics**
-- 📊 **85%+ Coverage**: Carefully selected **core test points** from Luogu, Codeforces, Lanqiao, and other mainstream competitions
-- 🔥 **High-Frequency First**: Every template is the **most frequently appearing** algorithm in real contests
-- 💡 **Not "big and complete", but "precise and accurate"**: Only keep implementations that **actually get tested**
-
-### 🎓 **Every Template Comes with Official Practice Problems - Learn and Verify Immediately**
-- ✅ **Bundled Practice Problems**: Each algorithm has corresponding **Luogu/Codeforces problem numbers**
-  - Example: Dijkstra → Luogu P3371, KMP → Luogu P3375
-- 🔍 **Quick Search**: Copy problem number to find it directly on platform
-- 💯 **Learn-Practice-Verify**: Read code → Understand comments → Submit problem → AC verification
-- 📈 **Progressive Learning**: Template problem → Variant problems → Comprehensive applications
-
-> **Benefits of this design**: No more "learned but don't know how to use" - every algorithm has a clear practice entry point!
-
-### 📝 **Every Line Manually Reviewed - Comments You Can Actually Understand**
-
-Comparison with traditional code libraries:
-
-| Traditional Libraries | This Library ⭐ |
-|----------------------|-----------------|
-| Code copied from internet, sparse comments | **Every line personally understood and annotated by author** |
-| Only algorithm implementation, unclear principles | **Detailed comments on rationale for each step** |
-| No warnings on error-prone parts | **Clearly mark common mistakes and precautions** |
-| No complexity analysis | **Time/Space complexity at beginning and end** |
-| Unknown competition focus | **Mark examination frequency in different contests** |
-| No practice problems | **Every template has Luogu/CF problem numbers** |
-| Unknown common variants | **Detail 3-5 common variants and how to modify** |
-| No checklist | **Provide pre-submission checklist to avoid errors** |
-| Abstract and hard to understand | **Use real examples to show code execution** |
-
-#### **Code Comment Structure (included in every file):**
-
-```cpp
-/*
- * [Algorithm Name] - Functional Description
- * 
- * Time Complexity: O(...)
- * Space Complexity: O(...)
- * 
- * Use Cases: When to use this algorithm
- * Practice Problem: Luogu P3371 - [Template] Single Source Shortest Path  ← Bundled problem number, searchable
- * Contest Frequency: ★★★★☆ (Luogu/CF/Lanqiao appearance rate)
- */
-
-// Core implementation
-// Detailed comments on every step, explaining "why write this way"
-
-/*
- * [Key Points] ← Core ideas and common mistakes
- * 1. Core algorithm idea (e.g., Dijkstra's greedy strategy)
- * 2. Common mistakes (e.g., negative weights cause errors)
- * 3. Time complexity optimization techniques
- * 
- * [Common Variants] ← Real problem variations
- * - Variant 1: Record path (how to backtrack shortest path)
- * - Variant 2: Find second shortest path (modify relaxation condition)
- * - Variant 3: Multi-source queries (call once per source)
- * 
- * [Pre-submission Checklist] ← Avoid runtime errors/WA
- * - [ ] Data range matches? (int vs long long)
- * - [ ] Edge cases handled? (n=0, n=1, etc.)
- * - [ ] Initialization correct? (INF, dist array, etc.)
- */
+```sh
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic 01_graph_basic/dsu.cpp -o /tmp/cp-dsu
+printf '3 4\n2 1 3\n1 1 2\n1 2 3\n2 1 3\n' | /tmp/cp-dsu
 ```
 
-**Value of this extra information**:
-- 🔑 **Key Points**: Grasp algorithm essence, quick recall in interviews/contests
-- 🔄 **Common Variants**: 90% of problems are template variations, tells you how to modify
-- ✅ **Pre-submission Checklist**: Avoid silly mistakes, improve first-try AC rate
+```text
+N
+Y
+```
 
-### 🛡️ **Quality Assurance**
+This input passed on Linux with GNU g++ 14.2.0. Nothing was submitted to an online judge.
 
-✅ **Manual Review**: Every line written only after author **personally understands** it, not machine-generated  
-✅ **Practice-Verified**: All templates **actually submitted and AC'd** on Luogu/CF  
-✅ **Understanding First**: Comments aim to **ensure you understand every step**, not "still confused after reading"  
-✅ **Continuously Updated**: **Dynamically adjusted** based on latest competition problems
+## Check the exercise interface first
 
----
+| File | Exercise | Compatibility |
+|---|---|---|
+| [DSU](01_graph_basic/dsu.cpp) | [P3367](https://www.luogu.com.cn/problem/P3367) | The union/query interface matches; the sample passed locally. |
+| [Dijkstra](01_graph_basic/dijkstra.cpp) | [P3371](https://www.luogu.com.cn/problem/P3371) | Nonnegative single-source shortest paths. The unreachable branch uses `(1<<31)-1`, which can overflow a signed `int` on ordinary 32-bit-int targets; do not treat the file as a portable drop-in submission. |
+| [KMP](02_string/kmp.cpp) | [P3375](https://www.luogu.com.cn/problem/P3375) | The current entry point prints match positions only. The judge also requires a final line with the longest proper border of each pattern prefix. |
+| [Topo sort](05_graph_advanced/topo_sort.cpp) | [P4017](https://www.luogu.com.cn/problem/P4017) | An extension: the file prints a topological order; the problem asks for path counts. |
+| [Tarjan SCC](05_graph_advanced/tarjan.cpp) | [P3387](https://www.luogu.com.cn/problem/P3387) | An extension: SCC labels are a starting point; add vertex weights, condensation, and DAG path DP. |
+| [Tree DP](06_dynamic_programming/tree_dp.cpp) | [P1352](https://www.luogu.com.cn/problem/P1352) | The recurrence is maximum-weight independent set on a tree; P2015 instead requires a rooted tree knapsack with an exact edge budget. |
 
-## 📦 Library Organization
+[The 0-1 BFS file](01_graph_basic/01BFS.cpp) points to P6175 in its header, but that problem asks for a minimum cycle, not 0/1-weight shortest paths. [The Trie file](02_string/trie.cpp) currently runs a built-in demo.
 
-Organized by **6-week sprint plan**, each template includes:
-- ✅ **Detailed commented version**: Every step annotated (for learning)
-- ✅ **Streamlined version**: Removed comments (for fast copying in contests)
-- ✅ **Standard template**: Verified on Luogu/CF
-- ✅ **Common variants**: Modifications for special cases
+## License
 
----
-
-## ⚖️ About Commercial Use
-
-This library uses **MIT License**, allowing commercial use. **However**:
-
-- 🙏 **If commercializing based on this library**, please **clearly credit source** and **retain original author info**
-- 💡 **Recommended**:
-  - Keep original author info in LICENSE
-  - Document "**Based on cp-templates project**"
-  - Link back to https://github.com/roclee2692/cp-templates
-
-- ❌ **Discouraged**:
-  - Copy all code claiming as original work
-  - Sell without attribution ("information gap exploitation")
-  - Disrespects open source community
-
-> **We rely on "moral constraints" not "legal constraints".** Honest developers respect this; dishonest won't follow any agreement. Open source power lies in **trust** and **mutual respect**.
-
----
+[MIT](LICENSE): retain the copyright and permission notices as required by the license. Attribution to the repository is appreciated.
 
 ## 📂 Complete Directory Structure
 
@@ -131,7 +52,6 @@ cp-templates/
 │   ├── Prim堆优化版.cpp           ⭐⭐⭐   MST (dense graph)
 │   ├── 01BFS.cpp                  ⭐⭐⭐   0-1 BFS
 │   ├── 差分约束.cpp               ⭐⭐    Difference constraints
-│   └── dijkstra.exe               (compiled artifact)
 │
 ├── 📁 02_string/                   [Week 2: String Algorithms] 8 templates
 │   ├── kmp.cpp                    ⭐⭐⭐⭐⭐ Single pattern matching
@@ -172,7 +92,6 @@ cp-templates/
 │   ├── matrix_power_dp.cpp        ⭐⭐⭐   Matrix exponentiation DP
 │   ├── cdq_divide_conquer.cpp     ⭐⭐    CDQ divide & conquer
 │   ├── convex_hull.cpp            ⭐⭐    Convex hull optimization
-│   └── bitmask_dp.exe             (compiled artifact)
 │
 ├── 📄 README.md                    Main entrance (bilingual navigation)
 ├── 📄 README_CN.md                 Complete Chinese guide
@@ -181,10 +100,10 @@ cp-templates/
 ├── 📄 LICENSE                      MIT Open source license
 └── 📄 .gitignore                   Git ignore config
 
-Total: 42 core templates | 6 modules | 85%+ competition coverage
+Total: 40 C++ source files | 6 modules, including variants and demos
 ```
 
-### 🔥 **Template Frequency Legend**
+### Suggested study priorities (not measured contest frequency)
 - ⭐⭐⭐⭐⭐ **Must-know**: Appears in almost every contest (Dijkstra, BIT, Fast Power, etc.)
 - ⭐⭐⭐⭐ **High-frequency**: Essential for Div.2/Provincial (KMP, Segment Tree, Tarjan, etc.)
 - ⭐⭐⭐ **Mid-frequency**: Common in advanced problems (Persistent Segtree, HLD, Lucas, etc.)
@@ -205,7 +124,7 @@ Total: 42 core templates | 6 modules | 85%+ competition coverage
 2. **Streamlined Version Practice** (Week 4-6)
    - Use **streamlined version** (e.g., `trie无详细注释版.cpp`)
    - Quick copy-paste in contests
-   - Template verification: Submit on Luogu/CF, ensure AC
+   - Check judge I/O and limits, run small and edge-case tests, then submit if appropriate
 
 3. **Extended Application** (Every weekend)
    - Practice CF 1600-1900 difficulty problems
@@ -218,18 +137,18 @@ Total: 42 core templates | 6 modules | 85%+ competition coverage
 
 ### Week 1: Graph Basics (Must-know Algorithms)
 ```
-Day 1-2: dijkstra.cpp + dsu.cpp → Luogu P3371, P3367
-Day 3: spfa.cpp / bellman-ford.cpp → Luogu P3385
-Day 4: floyd.cpp → Luogu P1119
+Day 1-2: dijkstra.cpp + dsu.cpp → Luogu P3371, P3367 (see P3371 unreachable sentinel caveat)
+Day 3: spfa.cpp / bellman-ford.cpp; adapt road directions, test cases, and output for P3385
+Day 4: floyd.cpp; P1119 requires time-dependent intermediate vertices and its own query wrapper
 Day 5: kruskal.cpp → Luogu P3366
 Day 6-7: CF 1600-1800 graph problems (shortest path + MST)
 ```
 
 ### Week 2: Strings (High-frequency Topics)
 ```
-Day 1: kmp.cpp → Luogu P3375
+Day 1: kmp.cpp → Luogu P3375 (add the final border-length line)
 Day 2: string_hash.cpp → Luogu P3370
-Day 3: trie.cpp → Luogu P2580
+Day 3: trie.cpp (built-in demo); P2580 needs judge I/O and query state
 Day 4-5: ac_automaton.cpp → Luogu P3796
 Day 6-7: CF string problems
 ```
@@ -254,8 +173,8 @@ Day 5-7: CF number theory problems
 
 ### Week 5: Advanced Graph (Score Booster)
 ```
-Day 1: topo_sort.cpp → Luogu P4017
-Day 2-3: tarjan.cpp → Luogu P3387
+Day 1: topo_sort.cpp; extend it to count paths for P4017
+Day 2-3: tarjan.cpp; add vertex weights, SCC condensation and DAG DP for P3387
 Day 4: bridge_and_cutpoint.cpp → Luogu P3388
 Day 5: dinic.cpp → Luogu P3376 (max flow)
 Day 6-7: CF advanced graph problems
@@ -263,8 +182,8 @@ Day 6-7: CF advanced graph problems
 
 ### Week 6: DP (Comprehensive Skills)
 ```
-Day 1-2: bitmask_dp.cpp → Luogu P1879
-Day 3: tree_dp.cpp → Luogu P2015
+Day 1-2: bitmask_dp.cpp (demo entry point); P1879 needs its own judge I/O
+Day 3: tree_dp.cpp → Luogu P1352; P2015 instead practices tree knapsack
 Day 4: matrix_power_dp.cpp → CF DP problems
 Day 5-7: Full mock contest (Lanqiao/CF Div.2)
 ```
